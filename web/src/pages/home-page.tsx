@@ -1,5 +1,5 @@
 // web/src/pages/home-page.tsx
-import { useEffect, useState } from "react";
+import { useEffect, useState, type PointerEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { TalariaHeroWordmark } from "@/components/brand/talaria-hero-wordmark";
 import { Navbar } from "@/components/layout/navbar";
@@ -10,9 +10,32 @@ import { DEMO_ROSTER, type DemoRosterEntry } from "@/lib/demo-roster";
 import { useI18n } from "@/lib/i18n";
 import type { SearchSuggestion } from "@/lib/schemas/entity";
 import { useExplorerStore } from "@/stores/explorer-store";
+import "@/styles/aegean-odyssey.css";
 
 interface RosterCard extends DemoRosterEntry {
   stats?: DemoRosterItem;
+}
+
+// Presentation-only motion; no React state updates or data requests on hover.
+function moveOdyssey(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType !== "mouse" || !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+  const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+  el.style.setProperty("--odyssey-x", `${(x - .5) * 22}px`);
+  el.style.setProperty("--odyssey-y", `${(y - .5) * 16}px`);
+  el.style.setProperty("--odyssey-spot-x", `${x * 100}%`);
+  el.style.setProperty("--odyssey-spot-y", `${y * 100}%`);
+  el.style.setProperty("--odyssey-rx", `${(.5 - y) * 7}deg`);
+  el.style.setProperty("--odyssey-ry", `${(x - .5) * 7}deg`);
+}
+
+function resetOdyssey(event: PointerEvent<HTMLElement>) {
+  for (const key of ["x", "y", "spot-x", "spot-y", "rx", "ry"]) {
+    event.currentTarget.style.removeProperty(`--odyssey-${key}`);
+  }
 }
 
 export function HomePage() {
@@ -75,14 +98,21 @@ export function HomePage() {
         <section
           className="hero hero--landing hero--home hero--aegean-photo"
           aria-labelledby="home-hero-title"
+          onPointerMove={moveOdyssey}
+          onPointerLeave={resetOdyssey}
         >
+          <div className="odyssey-backdrop" aria-hidden="true" />
           <div className="hero__grid">
             <div className="hero__copy">
-              <h1 id="home-hero-title" className="hero__title hero__title--wordmark">
-                <TalariaHeroWordmark />
+              <div className="odyssey-wordmark"><TalariaHeroWordmark /></div>
+              <p className="odyssey-kicker">ΑΙΓΑΙΟΝ / {locale === "fr" ? "La mémoire des hommes" : "The memory of humanity"}</p>
+              <h1 id="home-hero-title" className="hero__title odyssey-title">
+                <span className="odyssey-line"><span>{locale === "fr" ? "Sur les traces" : "In the footsteps"}</span></span>
+                <span className="odyssey-line"><span>{locale === "fr" ? "de ceux qui" : "of those who"}</span></span>
+                <span className="odyssey-line"><span><em>{locale === "fr" ? "nous précèdent." : "came before us."}</em></span></span>
               </h1>
               <p className="hero__subtitle">{t.heroSubtitle}</p>
-              <div className="mx-auto mt-6 w-full max-w-xl">
+              <div className="odyssey-search">
                 <EntitySearchBox
                   suggestions={suggestions}
                   onSubmitQuery={setSearchQuery}
@@ -103,6 +133,7 @@ export function HomePage() {
               </div>
             </div>
           </div>
+          <div className="odyssey-caption" aria-hidden="true"><span>ΑΙΓΑΙΟΝ</span>MARE NOSTRUM · TALARIA</div>
         </section>
 
         <section className="home-visions" aria-labelledby="home-visions-title">
@@ -112,14 +143,14 @@ export function HomePage() {
               <p className="home-visions__hint">{t.homeVisionsHint}</p>
             </header>
             <ul className="home-visions__grid">
-              <li className="home-visions__card home-visions__card--scholar">
+              <li className="home-visions__card home-visions__card--scholar" onPointerMove={moveOdyssey} onPointerLeave={resetOdyssey}>
                 <div className="home-visions__card-art home-visions__card-art--istoria" role="img" aria-label={locale === "fr" ? "Bibliothèque antique, symbole d’enquête et de savoir" : "Ancient library, symbol of inquiry and knowledge"} />
                 <h3 className="home-visions__card-title">Istoria</h3>
                 <p className="experience-etymology">{locale === "fr" ? "ἱστορία · Enquête, recherche et connaissance de l’histoire" : "ἱστορία · Inquiry, research and historical understanding"}</p>
                 <p className="home-visions__card-text">{t.visionScholarDesc}</p>
                 <Link className="button button--primary" to="/istoria">{t.visionScholarCta}</Link>
               </li>
-              <li className="home-visions__card home-visions__card--visit">
+              <li className="home-visions__card home-visions__card--visit" onPointerMove={moveOdyssey} onPointerLeave={resetOdyssey}>
                 <div className="home-visions__card-art home-visions__card-art--poreia" role="img" aria-label={locale === "fr" ? "Chemin ancien dans un paysage méditerranéen" : "Ancient path across a Mediterranean landscape"} />
                 <div className="home-visions__card-top">
                   <h3 className="home-visions__card-title">Poreia</h3>
@@ -129,7 +160,7 @@ export function HomePage() {
                 <p className="home-visions__card-text">{t.visionVisitDesc}</p>
                 <Link className="button button--ghost" to="/poreia">{t.visionVisitCta}</Link>
               </li>
-              <li className="home-visions__card home-visions__card--agora">
+              <li className="home-visions__card home-visions__card--agora" onPointerMove={moveOdyssey} onPointerLeave={resetOdyssey}>
                 <div className="home-visions__card-art home-visions__card-art--agora" role="img" aria-label={locale === "fr" ? "Agora grecque, place des échanges et des débats" : "Greek agora, a place for public debate"} />
                 <h3 className="home-visions__card-title">{t.visionAgoraTitle}</h3>
                 <p className="experience-etymology">{locale === "fr" ? "ἀγορά · Place publique, échange et débat des idées" : "ἀγορά · Public forum, exchange and debate"}</p>
