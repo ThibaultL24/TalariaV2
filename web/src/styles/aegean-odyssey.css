@@ -100,3 +100,89 @@
 @media(max-width:900px) { [data-theme] .app-shell--home .hero--home.hero--aegean-photo::before { background:linear-gradient(90deg,color-mix(in srgb,var(--color-bg-primary) 96%,transparent),color-mix(in srgb,var(--color-bg-primary) 76%,transparent) 60%,color-mix(in srgb,var(--color-bg-primary) 40%,transparent)); } }
 .app-shell--home .hero--aegean-photo .odyssey-backdrop { z-index:-2; }
 [data-theme] .app-shell--home .hero--home.hero--aegean-photo { background:var(--color-bg-primary); }
+
+
+/* Ægean Odyssey — living sea / sun-warmed limestone. Home-only overrides. */
+[data-theme="light"] .app-shell--home {
+  --color-bg-primary: #e9ddc7;
+  --color-bg-surface: #f1e7d5;
+  --color-bg-elevated: #dfcfb3;
+  --color-text-primary: #26373c;
+  --color-text-secondary: #485c61;
+  --color-text-muted: #59696b;
+  --color-primary: #0c526b;
+  --color-primary-hover: #083f54;
+  --color-accent: #bb532d;
+  --color-primary-soft: #d3e2e0;
+  --color-border-subtle: #c8b99f;
+  --color-border-strong: #a7987f;
+  --color-on-accent: #fff;
+  --navbar-chrome-text: #26373c;
+  --navbar-chrome-muted: #485c61;
+  --navbar-chrome-border: #b6a58b;
+  --navbar-chrome-hover-bg: #d9e3dd;
+  --home-hero-secondary-btn-bg: #f1e7d5;
+  --home-hero-secondary-btn-fg: #26373c;
+  --home-hero-secondary-hover-bg: #dfcfb3;
+  --home-hero-secondary-hover-fg: #26373c;
+  --home-about-bg: #e3d6c0;
+  --home-about-title: #26373c;
+  --home-about-body: #485c61;
+  --home-about-pillar-text: #485c61;
+  --home-about-pillar-label: #0c526b;
+  --home-about-subhead: #485c61;
+  --home-about-border-top: #c8b99f;
+  background: var(--color-bg-primary);
+}
+[data-theme="light"] .app-shell--home .hero--home.hero--aegean-photo::before {
+  background: linear-gradient(90deg,#e9ddc7 0%,rgba(233,221,199,.96) 18%,rgba(233,221,199,.91) 33%,rgba(233,221,199,.53) 51%,rgba(233,221,199,.07) 76%,transparent 100%);
+}
+[data-theme="light"] .app-shell--home .home-visions {
+  background: radial-gradient(ellipse at 92% 10%,#c9d7d1 0%,transparent 52%),#e9ddc7;
+}
+[data-theme="light"] .app-shell--home .demo-roster {
+  background: linear-gradient(155deg,#e9ddc7,#dfcfb3);
+}
+[data-theme="light"] .app-shell--home .home-visions__card,
+[data-theme="light"] .app-shell--home .demo-roster__card {
+  box-shadow: 0 7px 26px #47392112;
+}
+.app-shell--home .odyssey-backdrop--living::before,
+.app-shell--home .odyssey-backdrop--living::after { content: none; }
+.app-shell--home .odyssey-seascape {
+  display:block; position:absolute; inset:-3%; width:106%; height:106%;
+  transform:translate3d(var(--odyssey-x,0px),var(--odyssey-y,0px),0) scale(1.055);
+  transition:transform .85s var(--odyssey-ease),filter .85s var(--odyssey-ease);
+  pointer-events:none;
+}
+.app-shell--home .odyssey-image--day,
+.app-shell--home .odyssey-image--night { transition:opacity .85s var(--odyssey-ease); }
+.app-shell--home .odyssey-image--day { opacity:1; }
+.app-shell--home .odyssey-image--night { opacity:0; }
+[data-theme="dark"] .app-shell--home .odyssey-image--day { opacity:0; }
+[data-theme="dark"] .app-shell--home .odyssey-image--night { opacity:1; }
+[data-theme="light"] .app-shell--home .odyssey-seascape { filter:brightness(.91) saturate(1.06) sepia(.06); }
+.app-shell--home .odyssey-reflection { opacity:.63; }
+[data-theme="dark"] .app-shell--home .odyssey-reflection { opacity:.88; }
+.app-shell--home .odyssey-motion-control {
+  position:absolute; right:var(--odyssey-gutter); bottom:55px; z-index:3;
+  display:inline-flex; align-items:center; gap:7px; padding:7px 11px;
+  min-height:32px; border:1px solid rgba(255,255,255,.35); border-radius:999px;
+  background:rgba(8,21,28,.76); color:#f2eee5; font:500 11px/1.5 var(--font-body);
+  backdrop-filter:blur(8px); cursor:pointer;
+}
+.app-shell--home .odyssey-motion-control:focus-visible { outline:2px solid var(--color-primary); outline-offset:3px; }
+.app-shell--home .odyssey-motion-control:hover { background:#0f5f7a; }
+@media(max-width:900px) {
+  [data-theme="light"] .app-shell--home .hero--home.hero--aegean-photo::before {
+    background:linear-gradient(90deg,rgba(233,221,199,.98),rgba(233,221,199,.94) 45%,rgba(233,221,199,.58) 78%,rgba(233,221,199,.32));
+  }
+}
+@media(max-width:640px) {
+  .app-shell--home .odyssey-motion-control { bottom:31px; min-height:30px; font-size:10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .app-shell--home .odyssey-seascape { transform:scale(1.055); transition:none; }
+  .app-shell--home .odyssey-image--day,.app-shell--home .odyssey-image--night { transition:none; }
+  .app-shell--home .odyssey-water-motion,.app-shell--home .odyssey-motion-control { display:none; }
+}
