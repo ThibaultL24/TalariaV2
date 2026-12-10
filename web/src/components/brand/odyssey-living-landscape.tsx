@@ -108,7 +108,7 @@ export function OdysseyLivingLandscape(){
   const theme=useThemeStore(s=>s.theme);
   const canvas=useRef<HTMLCanvasElement>(null);
   const target=useRef(theme==="dark"?1:0);
-  const stop=useRef(false);
+  const stop=useRef(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [paused,setPaused]=useState(false);
   const [reduced,setReduced]=useState(()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [ready,setReady]=useState(false);
@@ -133,12 +133,15 @@ export function OdysseyLivingLandscape(){
       const base=surface(),b=base.getContext("2d")!;
       const sea=surface(),s=sea.getContext("2d")!;
       const mask=seaMask();
-      let progress=target.current,from=progress,to=progress,started=0,clock=0,last=0;
+      let progress=target.current,from=progress,to=progress,started=0,clock=0,last=0,painted=false,lastPaused=false;
       const draw=(now:number)=>{
         if(cancelled)return;
         frame=requestAnimationFrame(draw);
         if(!visible||document.hidden){last=0;return;}
-        const dt=last?Math.min(50,now-last):0;last=now;
+        if(last&&now-last<32)return;
+        if(painted&&stop.current&&lastPaused&&to===target.current)return;
+        const dt=last?Math.min(100,now-last):0;last=now;
+        painted=true;lastPaused=stop.current;
         if(!stop.current)clock+=dt;
         if(to!==target.current){from=progress;to=target.current;started=now;}
         if(stop.current)progress=to;
@@ -163,7 +166,7 @@ export function OdysseyLivingLandscape(){
         glow(g,sunX,sunY,44,"rgba(255,218,141,.30)",sunA);
         g.globalAlpha=sunA;g.fillStyle=n>.22?"#ffd38e":"#fff7d9";g.beginPath();g.arc(sunX,sunY,13.5,0,Math.PI*2);g.fill();g.globalAlpha=1;
         for(const v of clouds){
-          const drift=(t%v.period)/v.period*120;
+          const drift=60+60*Math.sin(t*2*Math.PI/v.period);
           cloud(g,v.x+drift-60,v.y,v.w,v.h,v.opacity*(1-smooth(.34,.75,n))*(.8+.2*Math.sin(t*.16+v.x)));
         }
         const starA=smooth(.52,.96,n);
@@ -229,7 +232,7 @@ export function OdysseyLivingLandscape(){
     <>
       <div className="odyssey-backdrop odyssey-backdrop--living" aria-hidden="true" style={{overflow:"hidden"}}>
         <div style={{position:"absolute",inset:0,backgroundImage:"url("+ (theme==="dark"?BRAND_HERO_NIGHT:BRAND_HERO_DAY)+")",backgroundSize:"cover",backgroundPosition:"right top"}} />
-        <canvas ref={canvas} width={W} height={H} style={{display:ready?"block":"none",position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:"right top",pointerEvents:"none"}} />
+        <canvas ref={canvas} width={W} height={H} style={{display:"block",opacity:ready?1:0,position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:"right top",pointerEvents:"none"}} />
       </div>
       {!reduced&&<button type="button" className="odyssey-motion-control" aria-pressed={paused} onClick={()=>setPaused(v=>!v)}><span aria-hidden="true">{paused?"▶":"Ⅱ"}</span>{locale==="fr"?(paused?"Animer le paysage":"Pause du paysage"):(paused?"Animate landscape":"Pause landscape")}</button>}
     </>
