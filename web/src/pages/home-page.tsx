@@ -2,6 +2,7 @@
 import { useEffect, useState, type PointerEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { TalariaHeroWordmark } from "@/components/brand/talaria-hero-wordmark";
+import { OdysseySeascape } from "@/components/brand/odyssey-seascape";
 import { Navbar } from "@/components/layout/navbar";
 import { EntitySearchBox } from "@/components/search/entity-search-box";
 import { usePersonPicker } from "@/hooks/use-person-picker";
@@ -101,7 +102,7 @@ export function HomePage() {
           onPointerMove={moveOdyssey}
           onPointerLeave={resetOdyssey}
         >
-          <div className="odyssey-backdrop" aria-hidden="true" />
+          <OdysseySeascape />
           <div className="hero__grid">
             <div className="hero__copy">
               <div className="odyssey-wordmark"><TalariaHeroWordmark /></div>
