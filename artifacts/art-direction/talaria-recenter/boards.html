@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Talaria — six maquettes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --abyss: #07111a;
+    --ink: #1c2c34;
+    --ivory: #f6f1e6;
+    --paper: #fbf7f0;
+    --gold: #c6a36a;
+    --gold-2: #e7d3a8;
+    --sea: #1d6d86;
+    --sea-deep: #0c3d52;
+    --muted: #6d7c82;
+    --line: rgba(28,44,52,.14);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #111; font-family: Outfit, "Segoe UI", sans-serif; color: var(--ink); }
+  .board { width: 1440px; height: 810px; position: relative; overflow: hidden; }
+  .board + .board { margin-top: 28px; }
+  h1, h2, h3, .serif { font-family: Marcellus, Georgia, serif; font-weight: 400; }
+  .nav { position: absolute; z-index: 5; left: 36px; right: 36px; top: 22px; display: flex; align-items: center; gap: 28px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .nav b { letter-spacing: .28em; font-weight: 500; }
+  .nav span { opacity: .45; }
+  .nav .on { opacity: 1; border-bottom: 1px solid var(--gold); padding-bottom: 3px; }
+  .tag { position: absolute; z-index: 6; right: 28px; bottom: 16px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .55; }
+  .sheet { position: absolute; top: 78px; bottom: 28px; width: 390px; padding: 8px 8px 0 36px; display: flex; flex-direction: column; }
+  .eyebrow { letter-spacing: .22em; text-transform: uppercase; font-size: 12px; color: var(--sea); }
+  .sheet h1 { font-size: 58px; line-height: .92; margin: 14px 0 8px; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .tabs { display: flex; gap: 16px; margin: 22px 0 16px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .tabs .on { color: var(--sea-deep); border-bottom: 1px solid var(--gold); }
+  .tabs span { color: var(--muted); }
+  .bio { font-size: 15px; line-height: 1.45; max-width: 32ch; }
+  .event { margin-top: auto; margin-bottom: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .event small { letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-size: 11px; }
+  .event h2 { margin: 6px 0; font-size: 28px; }
+  .src { font-size: 12px; color: var(--muted); }
+  .map { position: absolute; left: 430px; right: 0; top: 0; bottom: 0; background:
+    radial-gradient(ellipse at 62% 48%, rgba(29,109,134,.18), transparent 42%),
+    linear-gradient(160deg, #e7f0ea, #d5e3ea 40%, #c9d7cf); }
+  .land { position: absolute; background: #efe6d4; border-radius: 46% 54% 48% 52%; box-shadow: inset 0 0 0 1px rgba(198,163,106,.35); }
+  .pin { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--sea-deep); box-shadow: 0 0 0 6px rgba(29,109,134,.15); }
+  .pin.on { background: var(--ivory); box-shadow: 0 0 0 8px rgba(198,163,106,.45); }
+  .pin em { position: absolute; left: 16px; top: -4px; font-style: normal; font-size: 12px; letter-spacing: .08em; white-space: nowrap; }
+  .filters { position: absolute; left: 460px; top: 86px; display: flex; gap: 8px; }
+  .chip { border: 1px solid rgba(28,44,52,.2); border-radius: 99px; padding: 6px 12px; font-size: 12px; background: rgba(251,247,240,.8); }
+  .chip.on { background: var(--ink); color: var(--ivory); }
+  .dark { background: var(--abyss); color: var(--ivory); }
+  .dark .nav span { color: var(--gold-2); }
+  .dark .tag, .dark .meta, .dark .src { color: #b7c3c6; }
+  .globe { position: absolute; right: -40px; top: 40px; width: 920px; height: 760px; background: url("jewel.jpg") 58% 46% / cover no-repeat; mask-image: radial-gradient(circle at 58% 48%, #000 42%, transparent 68%); }
+  .lanes { position: absolute; left: 80px; right: 80px; top: 210px; }
+  .lane { height: 92px; border-top: 1px solid rgba(231,211,168,.25); position: relative; }
+  .lane b { position: absolute; left: 0; top: 8px; font-weight: 400; letter-spacing: .16em; font-size: 11px; text-transform: uppercase; color: var(--gold); }
+  .dot { position: absolute; top: 42px; width: 8px; height: 8px; border-radius: 50%; background: var(--ivory); }
+  .dot.sel { width: 16px; height: 16px; top: 38px; background: var(--gold); box-shadow: 0 0 0 8px rgba(198,163,106,.25); }
+  .brush { position: absolute; left: 80px; right: 80px; bottom: 54px; height: 64px; }
+  .bars { display: flex; align-items: flex-end; gap: 3px; height: 36px; }
+  .bars i { display: block; width: 8px; background: rgba(231,211,168,.35); }
+  .window { position: absolute; left: 38%; width: 28%; top: 0; bottom: 18px; border: 1px solid var(--gold); background: rgba(198,163,106,.12); }
+  .yeargiant { position: absolute; right: 70px; top: 70px; font-size: 140px; color: rgba(246,241,230,.08); line-height: 1; }
+  .chapter { position: absolute; left: 72px; top: 120px; width: 460px; }
+  .chapter h1 { font-size: 64px; line-height: .95; margin: 10px 0; }
+  .scrub { position: absolute; left: 72px; right: 72px; bottom: 48px; height: 2px; background: rgba(231,211,168,.35); }
+  .scrub i { position: absolute; left: 62%; top: -7px; width: 16px; height: 16px; border-radius: 50%; background: var(--gold); }
+  .phone { position: absolute; right: 84px; top: 70px; width: 360px; height: 680px; border-radius: 36px; background: #102029; border: 1px solid rgba(231,211,168,.4); padding: 28px 22px; color: var(--ivory); }
+  .step { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(231,211,168,.2); font-size: 15px; }
+  .step b { color: var(--gold); font-family: Marcellus, serif; }
+  .thesis { position: absolute; left: 80px; top: 120px; width: 760px; }
+  .thesis h1 { font-size: 46px; line-height: 1.05; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .acts span { border: 1px solid rgba(231,211,168,.45); padding: 8px 12px; border-radius: 99px; font-size: 13px; }
+  .side { position: absolute; right: 70px; top: 140px; width: 420px; }
+  .arg { border-top: 1px solid rgba(231,211,168,.3); padding: 14px 0; }
+  .warn { margin-top: 18px; font-size: 13px; color: var(--gold-2); max-width: 46ch; }
+</style>
+</head>
+<body>
+
+<section class="board" id="b1" style="background:var(--paper)">
+  <nav class="nav"><b>Talaria</b><span class="on">Istoria</span><span>Poreia</span><span>Agora</span></nav>
+  <div class="sheet">
+    <div class="eyebrow">ἱστορία · enquête</div>
+    <h1>Nietzsche.</h1>
+    <p class="meta">1844 – 1900 · précision : année</p>
+    <div class="tabs"><span>Aperçu</span><span>Chronologie</span><span class="on">Carte</span><span>Sources</span></div>
+    <p class="bio">Philologue, puis auteur. La carte montre les lieux déjà portés par les événements, pas un trajet inventé.</p>
+    <div class="event">
+      <small>Sélection · 1889</small>
+      <h2>Effondrement à Turin.</h2>
+      <p class="src">Année seule. Sources à ouvrir dans l’onglet existant. Le détail reste la fiche actuelle.</p>
+    </div>
+  </div>
+  <div class="map"></div>
+  <div class="land" style="left:560px;top:180px;width:280px;height:210px"></div>
+  <div class="land" style="left:860px;top:150px;width:340px;height:260px"></div>
+  <div class="land" style="left:980px;top:430px;width:220px;height:160px"></div>
+  <div class="filters"><span class="chip on">Vie</span><span class="chip on">Œuvres</span><span class="chip">Voyages</span></div>
+  <div class="pin" style="left:640px;top:250px"><em>Röcken</em></div>
+  <div class="pin" style="left:760px;top:300px"><em>Bâle</em></div>
+  <div class="pin" style="left:820px;top:270px"><em>Sils</em></div>
+  <div class="pin on" style="left:790px;top:390px"><em>Turin · 1889</em></div>
+  <div class="tag">01 · carte 2D · maquette · MapLibre conservé</div>
+</section>
+
+<section class="board dark" id="b2">
+  <nav class="nav"><b>Talaria</b><span class="on">Istoria</span><span>Poreia</span><span>Agora</span></nav>
+  <div class="sheet">
+    <div class="eyebrow" style="color:var(--gold)">Même enquête · autre vue</div>
+    <h1>Nietzsche.</h1>
+    <p class="meta">La sélection Turin reste active. Le globe est le rendu COSMOS 1.7, pas une nouvelle application.</p>
+    <div class="tabs"><span>Aperçu</span><span>Chronologie</span><span class="on">Globe</span><span>Sources</span></div>
+    <div class="event">
+      <small>Point historique</small>
+      <h2>Turin.</h2>
+      <p class="src">Un point = un événement géolocalisé. Les lumières du globe ne sont pas des villes.</p>
+    </div>
+  </div>
+  <div class="globe"></div>
+  <p class="meta" style="position:absolute;right:48px;bottom:48px;width:280px;text-align:right">Cadrage encore celui du laboratoire, Pompéi. Turin n’est pas projeté sur cette image.</p>
+  <div class="tag">02 · globe 3D · laboratoire intégré comme vue</div>
+</section>
+
+<section class="board dark" id="b3">
+  <nav class="nav"><b>Talaria</b><span class="on">Istoria</span><span>Poreia</span><span>Agora</span></nav>
+  <div class="yeargiant serif">1872</div>
+  <div style="position:absolute;left:80px;top:92px">
+    <div class="eyebrow" style="color:var(--gold)">Chronologie analytique</div>
+    <h1 class="serif" style="font-size:42px;margin:8px 0 0">Une vie, pas l’histoire entière.</h1>
+    <p class="meta">Chaque point est un événement typé. L’axe est le temps. La hauteur est la densité, pas une importance.</p>
+  </div>
+  <div class="lanes">
+    <div class="lane"><b>Vie</b>
+      <i class="dot" style="left:4%"></i><i class="dot" style="left:46%"></i><i class="dot" style="left:80%"></i><i class="dot" style="left:92%"></i>
+    </div>
+    <div class="lane"><b>Œuvres</b>
+      <i class="dot" style="left:28%"></i><i class="dot sel" style="left:50%"></i><i class="dot" style="left:62%"></i><i class="dot" style="left:70%"></i>
+    </div>
+    <div class="lane"><b>Séjours</b>
+      <i class="dot" style="left:40%"></i><i class="dot" style="left:58%"></i><i class="dot" style="left:74%"></i>
+    </div>
+  </div>
+  <p style="position:absolute;left:80px;top:520px;color:var(--gold-2)">1872 · La Naissance de la tragédie · année · Bâle sur la carte</p>
+  <div class="brush">
+    <div class="bars">
+      <i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:28px"></i><i style="height:18px"></i><i style="height:34px"></i><i style="height:30px"></i><i style="height:16px"></i><i style="height:12px"></i><i style="height:22px"></i><i style="height:26px"></i><i style="height:10px"></i>
+    </div>
+    <div class="window"></div>
+    <p class="meta">Fenêtre 1869 – 1889 · le geste existe déjà : brosse temporelle. Ici elle redistribue les points, sans inventer de jour.</p>
+  </div>
+  <div class="tag">03 · timeline analytique · principe Histography, composition originale</div>
+</section>
+
+<section class="board dark" id="b4" style="background:radial-gradient(circle at 70% 40%, #163044, #07111a 62%)">
+  <nav class="nav"><b>Talaria</b><span class="on">Istoria</span><span>Poreia</span><span>Agora</span></nav>
+  <div class="chapter">
+    <div class="eyebrow" style="color:var(--gold)">Chapitre 4 · récit</div>
+    <h1>La tragédie, à Bâle.</h1>
+    <p style="font-size:18px;line-height:1.45;max-width:36ch">1872. Publication. Le portrait et le document d’archive restent des sources consultables, pas un décor.</p>
+    <p class="src">Source affichée avec le chapitre. Lecture automatique en pause. Molette libre. Chapitre accessible directement.</p>
+  </div>
+  <div style="position:absolute;right:120px;top:150px;width:420px;height:520px;border:1px solid rgba(231,211,168,.4);background:linear-gradient(#1a2a34,#0d1a22)">
+    <p style="padding:24px;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--gold)">Archive · page</p>
+    <p class="serif" style="font-size:72px;padding:0 24px;line-height:.9">Die Geburt der Tragödie</p>
+  </div>
+  <div class="scrub"><i></i></div>
+  <p class="meta" style="position:absolute;left:72px;bottom:18px">Curseur doré · 1844 ——— 1872 ——— 1900 · précédent / suivant</p>
+  <div class="tag">04 · timeline narrative · priorité créative</div>
+</section>
+
+<section class="board" id="b5" style="background:linear-gradient(#e7eef0,#d5e2df)">
+  <nav class="nav"><b>Talaria</b><span>Istoria</span><span class="on">Poreia</span><span>Agora</span></nav>
+  <div style="position:absolute;left:48px;top:110px;width:520px">
+    <div class="eyebrow">πορεία · parcours</div>
+    <h1 class="serif" style="font-size:54px;margin:8px 0">Lieux de Nietzsche.</h1>
+    <p>Carte touristique réelle, relief MapLibre à l’étude. Les étapes sont des lieux déjà connus. Aucune distance n’est affichée tant qu’un itinéraire routier n’est pas branché.</p>
+    <svg viewBox="0 0 520 360" width="520" height="340">
+      <path d="M40 200 C120 80, 200 60, 280 140 S420 250, 480 180" fill="none" stroke="#1d6d86" stroke-width="8" opacity=".25"/>
+      <path d="M30 240 C140 120, 240 100, 340 190" fill="none" stroke="#c6a36a" stroke-width="2"/>
+      <circle cx="70" cy="210" r="7" fill="#1c2c34"/><circle cx="180" cy="150" r="7" fill="#1c2c34"/>
+      <circle cx="300" cy="170" r="7" fill="#1c2c34"/><circle cx="390" cy="210" r="9" fill="#c6a36a"/>
+      <text x="80" y="200" font-size="14" font-family="Outfit">1 Röcken</text>
+      <text x="190" y="140" font-size="14" font-family="Outfit">2 Bonn</text>
+      <text x="310" y="160" font-size="14" font-family="Outfit">3 Bâle</text>
+      <text x="404" y="200" font-size="14" font-family="Outfit">4 Turin</text>
+    </svg>
+    <p class="meta">Géolocalisation : inactive, consentement requis. Favoris et carnet : à confirmer côté données avant de les promettre.</p>
+  </div>
+  <div class="phone">
+    <div class="eyebrow" style="color:var(--gold)">Poreia · mobile</div>
+    <h2 class="serif" style="font-size:32px;margin:8px 0 4px">Étapes</h2>
+    <div class="step"><b>01</b><div>Röcken<br><small>Lieu de vie</small></div></div>
+    <div class="step"><b>02</b><div>Bonn<br><small>Études</small></div></div>
+    <div class="step"><b>03</b><div>Bâle<br><small>Chaire</small></div></div>
+    <div class="step"><b>04</b><div>Sils-Maria<br><small>Séjours</small></div></div>
+    <div class="step"><b>05</b><div>Turin<br><small>1889 · lien Istoria</small></div></div>
+    <p class="src">Distance et durée : non calculées.</p>
+  </div>
+  <div class="tag">05 · Poreia · usage mobile · pas un diorama</div>
+</section>
+
+<section class="board dark" id="b6">
+  <nav class="nav"><b>Talaria</b><span>Istoria</span><span>Poreia</span><span class="on">Agora</span></nav>
+  <div class="thesis">
+    <div class="eyebrow" style="color:var(--gold)">ἀγορά · thèse · interprétation</div>
+    <h1>La Naissance de la tragédie rompt avec la philologie de Bâle.</h1>
+    <p class="warn">Ceci n’est pas un fait d’Istoria. La confiance affichée est communautaire. Elle ne dit pas ce qui s’est passé.</p>
+    <div class="acts">
+      <span>Soutenir</span><span>Contester</span><span>Argumenter</span><span>Ajouter une source</span>
+      <span>Commenter</span><span>Enregistrer</span><span>Suivre</span>
+    </div>
+    <p class="meta" style="margin-top:18px">Portefeuille Intuition : non connecté. Aucune transaction n’est simulée. Collection : pas encore une vue du produit.</p>
+    <p class="src">Continuité · même personne : biographie dans Istoria · lieux dans Poreia</p>
+  </div>
+  <div class="side">
+    <div class="arg"><small style="color:var(--gold)">SOUTIENT</small><p>Le livre quitte l’exercice philologique pour une thèse sur le tragique.</p></div>
+    <div class="arg"><small style="color:var(--gold)">CONTESTE</small><p>Le texte reste adressé à l’université et cite ses sources savantes.</p></div>
+    <div class="arg"><small style="color:var(--gold)">SOURCE</small><p>À joindre. Une source vide n’est pas une preuve.</p></div>
+  </div>
+  <div class="tag">06 · Agora · débats · maquette</div>
+</section>
+</body>
+</html>
